@@ -1,7 +1,7 @@
 ---
 title: "Custom Orthotics vs Store-Bought Inserts: Worth It?"
-date: 2026-11-27
-updated: 2026-11-27
+date: 2026-11-30
+updated: 2026-11-30
 excerpt: "Are custom orthotics worth the money compared with store-bought inserts? An honest look at who benefits, who does not, cost, and how to choose."
 image: "1724921195457-9fb383d8b704"
 category: "Orthotics"

@@ -1,7 +1,7 @@
 ---
 title: "Bunion Surgery Recovery: A Week-by-Week Guide"
-date: 2026-11-27
-updated: 2026-11-27
+date: 2026-11-30
+updated: 2026-11-30
 excerpt: "What is bunion surgery recovery really like? A simple week-by-week guide to swelling, walking, shoes, driving and getting back to normal."
 image: "1706777193603-76c3e9613553"
 category: "Bunions"
