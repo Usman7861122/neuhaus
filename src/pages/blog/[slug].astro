@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import PageLayout from "@/layouts/PageLayout.astro";
-import { site, blogImage } from "@/data/site";
+import { site, blogImage, locations } from "@/data/site";
 import { formatDate } from "@/lib/format";
 import PostLinks from "@/components/ui/PostLinks.astro";
 import { conditionForPost, relatedPosts } from "@/lib/related";
@@ -17,6 +17,10 @@ const related = relatedPosts(post, await getCollection("blog"));
 const BASE = "https://www.neufoot.com";
 const url = new URL(Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`, BASE).href;
 const d = post.data;
+const clinic = d.clinic ? locations.find((l) => l.city.toLowerCase() === d.clinic!.toLowerCase()) : undefined;
+const clinicSlug = clinic ? clinic.city.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "";
+const clinicUrl = `${BASE}/locations/${clinicSlug}/`;
+const clinicDir = clinic ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${clinic.address}, ${clinic.zip}`)}` : "";
 const orgRef = { "@id": `${BASE}/#organization` };
 const schema = [
   {
@@ -27,6 +31,9 @@ const schema = [
     mainEntityOfPage: url, isPartOf: { "@type": "Blog", name: "Neuhaus Foot & Ankle Blog", url: `${BASE}/blog/` },
     articleSection: d.category,
     ...(d.keywords.length ? { keywords: d.keywords.join(", ") } : {}),
+    ...(clinic ? { contentLocation: { "@type": "MedicalClinic", name: `Neuhaus Foot & Ankle, ${clinic.city}`, url: clinicUrl, telephone: clinic.phone,
+      address: { "@type": "PostalAddress", streetAddress: clinic.address, addressLocality: clinic.city, addressRegion: "TN", postalCode: clinic.zip.split(" ").pop(), addressCountry: "US" },
+      geo: { "@type": "GeoCoordinates", latitude: clinic.lat, longitude: clinic.lng } } } : {}),
     ...(d.topic ? { about: { "@type": "MedicalCondition", name: d.topic } } : {}),
     ...(d.sources.length ? { citation: d.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })) } : {}),
     ...(d.faqs.length ? { mentions: { "@id": `${url}#faq` } } : {}),
@@ -67,6 +74,17 @@ const schema = [
           <ul>
             {d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}
           </ul>
+        </section>
+      )}
+      {clinic && (
+        <section class="mt-14 rounded-2xl border border-line p-8" aria-labelledby="clinic-heading">
+          <h2 id="clinic-heading" class="!mt-0">Visit our {clinic.city} clinic</h2>
+          <p class="mt-3"><strong>Neuhaus Foot &amp; Ankle, {clinic.city}</strong><br />{clinic.address}<br />{clinic.zip}<br />Phone: <a href={`tel:${clinic.phone.replace(/-/g, "")}`}>{clinic.phone}</a></p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={clinic.book} target="_blank" rel="noopener" class="btn-navy">Book online</a>
+            <a href={clinicDir} target="_blank" rel="noopener" class="btn-outline">Get directions</a>
+            <a href={`/locations/${clinicSlug}/`} class="btn-outline">Clinic page</a>
+          </div>
         </section>
       )}
       <p class="mt-10 !text-sm !text-slate">This article is for general education and is not a diagnosis or personal medical advice. Updated {formatDate(d.updated ?? d.date)}.</p>
