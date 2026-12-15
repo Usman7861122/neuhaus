@@ -29,6 +29,7 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     keywords: z.array(z.string()).default([]),
     topic: z.string().optional(),
+    clinic: z.string().optional(), // city of the clinic this post is about (local SEO)
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     sources: z.array(z.object({ title: z.string(), url: z.string() })).default([]),
   }),
