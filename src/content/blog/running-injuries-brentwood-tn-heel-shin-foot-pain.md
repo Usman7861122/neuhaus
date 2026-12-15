@@ -3,7 +3,7 @@ title: "Running Injuries in Brentwood, TN: Heel, Shin and Foot Pain"
 date: 2026-12-15
 updated: 2026-12-15
 excerpt: "Runners and walkers in Brentwood and Williamson County: learn the common causes of heel, shin and foot pain, how to train safely, and when to see a Brentwood podiatrist."
-image: "1498581444814-7e44d2fbe0e2"
+image: "shutterstock-2626212689"
 category: "Sports"
 readTime: "7 min read"
 topic: "Running injuries"

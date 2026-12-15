@@ -3,7 +3,7 @@ title: "Foot Pain From Walking Broadway? A Nashville Guide"
 date: 2026-12-15
 updated: 2026-12-15
 excerpt: "Sore feet after a night on Broadway, a long Nashville walking day, or a shift on hard floors? Learn what causes it, how to ease it, and when to see a Nashville podiatrist."
-image: "1649639763329-dccbd16fbf4d"
+image: "shutterstock-207604396"
 category: "Local care"
 readTime: "6 min read"
 topic: "Foot pain from walking and standing"
